@@ -1,46 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>My Django Blog</title>
-    </head>
 
-    <body>
-        <header>
-            <h1>
-                <a href="/">My Django Blog</a>
-            </h1>
-            <p>Welcome to my blog!</p>
-        </header>
+{% extends 'blog/base.html' %}
 
-        <main>
-            <time>published: 14.06.2014, 12:14</time>
-            <h2>Latest Blog Posts</h2>
-            <p>Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum. Donec id elit non mi porta gravida at eget metus. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.</p>
+{% block content %}
+    {% for post in posts %}
+        <article class="post">
+            <time class="date">
+                {{ post.published_date }}
+            </time>
 
-            <!--
-                Allows HTML page to display blog posts stored
-                in database.
-                The post_list view retrieves the posts and passes them
-                to this template.
-            -->
+            <h2><a href="">{{ post.title }}</a></h2>
 
-            {% for post in posts %}
-                <article>
-                    <time>{{ post.published_date }}</time>
-
-                    <h2>{{ post.title }}</h2>
-
-                    <p>{{ post.text|linebreaksbr }}</p>
-                </article>
-            {% empty %}
-                <p>No blog posts have been published yet.</p>
-            {% endfor %}
-        </main>
-
-        <footer>
-            <p>My Django Blog</p>
-        </footer>
-    </body>
-</html>
+            <p>{{ post.text|linebreaksbr }}</p>
+        </article>
+    {% endfor %}
+{% endblock %}
